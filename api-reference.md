@@ -1,6 +1,6 @@
 # Reference
 
-Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and where an operation offers an `…AsResult` sibling, that sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
+Every operation below is shown in its throwing form. On an error status it throws `ApiException<TError>` — the status code, headers, content type and the operation's error type, `RawError` (the raw body) when the spec declares none — and every operation's `…AsResult` sibling returns `ApiResult<TResponse, TError>` instead. A request that produces no usable response surfaces as `SdkConnectionException` or `SdkTimeoutException`, a body that does not match the documented response type as `ResponseDeserializationException`, and a required credential that is not configured, or one that cannot be applied, as `AuthSchemeException`; all of them derive from `SdkException` and name the failed call. See [README → Error Handling](README.md#error-handling).
 
 Every operation also takes an optional `RequestOptions`, after its request record when it has one. It changes the timeout, the number of retries, the headers, the log level or the hooks for that one call. See [README → Per-request options](README.md#per-request-options).
 
@@ -51,6 +51,29 @@ catch (ApiException<AddTagsToResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.AddTagsToResourceAsResult(new AddTagsToResourceRequest
+{
+    XAmzTarget = XAmzTarget.AmazonDmSv20160101AddTagsToResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -69,6 +92,8 @@ catch (ApiException<AddTagsToResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[AddTagsToResourceError](src/AmazonDms/Errors/AddTagsToResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, AddTagsToResourceError&gt;&gt; AddTagsToResourceAsResult(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -119,6 +144,30 @@ catch (ApiException<ApplyPendingMaintenanceActionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ApplyPendingMaintenanceActionAsResult(
+    new ApplyPendingMaintenanceActionRequest
+    {
+        XAmzTarget = XAmzTargetApplyPendingMaintenanceAction.AmazonDmSv20160101ApplyPendingMaintenanceAction,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -137,6 +186,8 @@ catch (ApiException<ApplyPendingMaintenanceActionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ApplyPendingMaintenanceActionError](src/AmazonDms/Errors/ApplyPendingMaintenanceActionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ApplyPendingMaintenanceActionError&gt;&gt; ApplyPendingMaintenanceActionAsResult(ApplyPendingMaintenanceActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -187,6 +238,30 @@ catch (ApiException<BatchStartRecommendationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.BatchStartRecommendationsAsResult(
+    new BatchStartRecommendationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetBatchStartRecommendations.AmazonDmSv20160101BatchStartRecommendations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -205,6 +280,8 @@ catch (ApiException<BatchStartRecommendationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[BatchStartRecommendationsError](src/AmazonDms/Errors/BatchStartRecommendationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, BatchStartRecommendationsError&gt;&gt; BatchStartRecommendationsAsResult(BatchStartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -256,6 +333,30 @@ catch (ApiException<CancelReplicationTaskAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CancelReplicationTaskAssessmentRunAsResult(
+    new CancelReplicationTaskAssessmentRunRequest
+    {
+        XAmzTarget = XAmzTargetCancelReplicationTaskAssessmentRun.AmazonDmSv20160101CancelReplicationTaskAssessmentRun,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -274,6 +375,8 @@ catch (ApiException<CancelReplicationTaskAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CancelReplicationTaskAssessmentRunError](src/AmazonDms/Errors/CancelReplicationTaskAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelReplicationTaskAssessmentRunError&gt;&gt; CancelReplicationTaskAssessmentRunAsResult(CancelReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -324,6 +427,29 @@ catch (ApiException<CreateEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateEndpointAsResult(new CreateEndpointRequest
+{
+    XAmzTarget = XAmzTargetCreateEndpoint.AmazonDmSv20160101CreateEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -342,6 +468,8 @@ catch (ApiException<CreateEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateEndpointError](src/AmazonDms/Errors/CreateEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateEndpointError&gt;&gt; CreateEndpointAsResult(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -392,6 +520,29 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateEventSubscriptionAsResult(new CreateEventSubscriptionRequest
+{
+    XAmzTarget = XAmzTargetCreateEventSubscription.AmazonDmSv20160101CreateEventSubscription,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -410,6 +561,8 @@ catch (ApiException<CreateEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateEventSubscriptionError](src/AmazonDms/Errors/CreateEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateEventSubscriptionError&gt;&gt; CreateEventSubscriptionAsResult(CreateEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -460,6 +613,30 @@ catch (ApiException<CreateFleetAdvisorCollectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateFleetAdvisorCollectorAsResult(
+    new CreateFleetAdvisorCollectorOperationRequest
+    {
+        XAmzTarget = XAmzTargetCreateFleetAdvisorCollector.AmazonDmSv20160101CreateFleetAdvisorCollector,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -478,6 +655,8 @@ catch (ApiException<CreateFleetAdvisorCollectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateFleetAdvisorCollectorError](src/AmazonDms/Errors/CreateFleetAdvisorCollectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateFleetAdvisorCollectorError&gt;&gt; CreateFleetAdvisorCollectorAsResult(CreateFleetAdvisorCollectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -528,6 +707,30 @@ catch (ApiException<CreateReplicationInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateReplicationInstanceAsResult(
+    new CreateReplicationInstanceRequest
+    {
+        XAmzTarget = XAmzTargetCreateReplicationInstance.AmazonDmSv20160101CreateReplicationInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -546,6 +749,8 @@ catch (ApiException<CreateReplicationInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationInstanceError](src/AmazonDms/Errors/CreateReplicationInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationInstanceError&gt;&gt; CreateReplicationInstanceAsResult(CreateReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -596,6 +801,30 @@ catch (ApiException<CreateReplicationSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateReplicationSubnetGroupAsResult(
+    new CreateReplicationSubnetGroupRequest
+    {
+        XAmzTarget = XAmzTargetCreateReplicationSubnetGroup.AmazonDmSv20160101CreateReplicationSubnetGroup,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -614,6 +843,8 @@ catch (ApiException<CreateReplicationSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationSubnetGroupError](src/AmazonDms/Errors/CreateReplicationSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationSubnetGroupError&gt;&gt; CreateReplicationSubnetGroupAsResult(CreateReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -664,6 +895,29 @@ catch (ApiException<CreateReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.CreateReplicationTaskAsResult(new CreateReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetCreateReplicationTask.AmazonDmSv20160101CreateReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -682,6 +936,8 @@ catch (ApiException<CreateReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationTaskError](src/AmazonDms/Errors/CreateReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationTaskError&gt;&gt; CreateReplicationTaskAsResult(CreateReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -732,6 +988,29 @@ catch (ApiException<DeleteCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteCertificateAsResult(new DeleteCertificateRequest
+{
+    XAmzTarget = XAmzTargetDeleteCertificate.AmazonDmSv20160101DeleteCertificate,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -750,6 +1029,8 @@ catch (ApiException<DeleteCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteCertificateError](src/AmazonDms/Errors/DeleteCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteCertificateError&gt;&gt; DeleteCertificateAsResult(DeleteCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -800,6 +1081,29 @@ catch (ApiException<DeleteConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteConnectionAsResult(new DeleteConnectionRequest
+{
+    XAmzTarget = XAmzTargetDeleteConnection.AmazonDmSv20160101DeleteConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -818,6 +1122,8 @@ catch (ApiException<DeleteConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteConnectionError](src/AmazonDms/Errors/DeleteConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteConnectionError&gt;&gt; DeleteConnectionAsResult(DeleteConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -868,6 +1174,29 @@ catch (ApiException<DeleteEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteEndpointAsResult(new DeleteEndpointRequest
+{
+    XAmzTarget = XAmzTargetDeleteEndpoint.AmazonDmSv20160101DeleteEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -886,6 +1215,8 @@ catch (ApiException<DeleteEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteEndpointError](src/AmazonDms/Errors/DeleteEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteEndpointError&gt;&gt; DeleteEndpointAsResult(DeleteEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -936,6 +1267,29 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteEventSubscriptionAsResult(new DeleteEventSubscriptionRequest
+{
+    XAmzTarget = XAmzTargetDeleteEventSubscription.AmazonDmSv20160101DeleteEventSubscription,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -954,6 +1308,8 @@ catch (ApiException<DeleteEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteEventSubscriptionError](src/AmazonDms/Errors/DeleteEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteEventSubscriptionError&gt;&gt; DeleteEventSubscriptionAsResult(DeleteEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1004,6 +1360,30 @@ catch (ApiException<DeleteFleetAdvisorCollectorError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteFleetAdvisorCollectorAsResult(
+    new DeleteFleetAdvisorCollectorRequest
+    {
+        XAmzTarget = XAmzTargetDeleteFleetAdvisorCollector.AmazonDmSv20160101DeleteFleetAdvisorCollector,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1022,6 +1402,8 @@ catch (ApiException<DeleteFleetAdvisorCollectorError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteFleetAdvisorCollectorError](src/AmazonDms/Errors/DeleteFleetAdvisorCollectorError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteFleetAdvisorCollectorError&gt;&gt; DeleteFleetAdvisorCollectorAsResult(DeleteFleetAdvisorCollectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1072,6 +1454,30 @@ catch (ApiException<DeleteFleetAdvisorDatabasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteFleetAdvisorDatabasesAsResult(
+    new DeleteFleetAdvisorDatabasesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDeleteFleetAdvisorDatabases.AmazonDmSv20160101DeleteFleetAdvisorDatabases,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1090,6 +1496,8 @@ catch (ApiException<DeleteFleetAdvisorDatabasesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteFleetAdvisorDatabasesError](src/AmazonDms/Errors/DeleteFleetAdvisorDatabasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteFleetAdvisorDatabasesError&gt;&gt; DeleteFleetAdvisorDatabasesAsResult(DeleteFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1140,6 +1548,30 @@ catch (ApiException<DeleteReplicationInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteReplicationInstanceAsResult(
+    new DeleteReplicationInstanceRequest
+    {
+        XAmzTarget = XAmzTargetDeleteReplicationInstance.AmazonDmSv20160101DeleteReplicationInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1158,6 +1590,8 @@ catch (ApiException<DeleteReplicationInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationInstanceError](src/AmazonDms/Errors/DeleteReplicationInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationInstanceError&gt;&gt; DeleteReplicationInstanceAsResult(DeleteReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1208,6 +1642,30 @@ catch (ApiException<DeleteReplicationSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteReplicationSubnetGroupAsResult(
+    new DeleteReplicationSubnetGroupRequest
+    {
+        XAmzTarget = XAmzTargetDeleteReplicationSubnetGroup.AmazonDmSv20160101DeleteReplicationSubnetGroup,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1226,6 +1684,8 @@ catch (ApiException<DeleteReplicationSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationSubnetGroupError](src/AmazonDms/Errors/DeleteReplicationSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationSubnetGroupError&gt;&gt; DeleteReplicationSubnetGroupAsResult(DeleteReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1276,6 +1736,29 @@ catch (ApiException<DeleteReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteReplicationTaskAsResult(new DeleteReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetDeleteReplicationTask.AmazonDmSv20160101DeleteReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1294,6 +1777,8 @@ catch (ApiException<DeleteReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationTaskError](src/AmazonDms/Errors/DeleteReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationTaskError&gt;&gt; DeleteReplicationTaskAsResult(DeleteReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1345,6 +1830,30 @@ catch (ApiException<DeleteReplicationTaskAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DeleteReplicationTaskAssessmentRunAsResult(
+    new DeleteReplicationTaskAssessmentRunRequest
+    {
+        XAmzTarget = XAmzTargetDeleteReplicationTaskAssessmentRun.AmazonDmSv20160101DeleteReplicationTaskAssessmentRun,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1363,6 +1872,8 @@ catch (ApiException<DeleteReplicationTaskAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationTaskAssessmentRunError](src/AmazonDms/Errors/DeleteReplicationTaskAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationTaskAssessmentRunError&gt;&gt; DeleteReplicationTaskAssessmentRunAsResult(DeleteReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1410,6 +1921,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeAccountAttributesAsResult(
+    new DescribeAccountAttributesRequest
+    {
+        XAmzTarget = XAmzTargetDescribeAccountAttributes.AmazonDmSv20160101DescribeAccountAttributes,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1428,6 +1960,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeAccountAttributesAsResult(DescribeAccountAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1479,6 +2013,30 @@ catch (ApiException<DescribeApplicableIndividualAssessmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeApplicableIndividualAssessmentsAsResult(
+    new DescribeApplicableIndividualAssessmentsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeApplicableIndividualAssessments.AmazonDmSv20160101DescribeApplicableIndividualAssessments,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1497,6 +2055,8 @@ catch (ApiException<DescribeApplicableIndividualAssessmentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeApplicableIndividualAssessmentsError](src/AmazonDms/Errors/DescribeApplicableIndividualAssessmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeApplicableIndividualAssessmentsError&gt;&gt; DescribeApplicableIndividualAssessmentsAsResult(DescribeApplicableIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1547,6 +2107,29 @@ catch (ApiException<DescribeCertificatesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeCertificatesAsResult(new DescribeCertificatesRequest
+{
+    XAmzTarget = XAmzTargetDescribeCertificates.AmazonDmSv20160101DescribeCertificates,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1565,6 +2148,8 @@ catch (ApiException<DescribeCertificatesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeCertificatesError](src/AmazonDms/Errors/DescribeCertificatesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeCertificatesError&gt;&gt; DescribeCertificatesAsResult(DescribeCertificatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1615,6 +2200,29 @@ catch (ApiException<DescribeConnectionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeConnectionsAsResult(new DescribeConnectionsRequest
+{
+    XAmzTarget = XAmzTargetDescribeConnections.AmazonDmSv20160101DescribeConnections,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1633,6 +2241,8 @@ catch (ApiException<DescribeConnectionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeConnectionsError](src/AmazonDms/Errors/DescribeConnectionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConnectionsError&gt;&gt; DescribeConnectionsAsResult(DescribeConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1680,6 +2290,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEndpointSettingsAsResult(
+    new DescribeEndpointSettingsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEndpointSettings.AmazonDmSv20160101DescribeEndpointSettings,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1698,6 +2329,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEndpointSettingsAsResult(DescribeEndpointSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1745,6 +2378,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEndpointTypesAsResult(new DescribeEndpointTypesRequest
+{
+    XAmzTarget = XAmzTargetDescribeEndpointTypes.AmazonDmSv20160101DescribeEndpointTypes,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1763,6 +2416,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEndpointTypesAsResult(DescribeEndpointTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1813,6 +2468,29 @@ catch (ApiException<DescribeEndpointsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEndpointsAsResult(new DescribeEndpointsRequest
+{
+    XAmzTarget = XAmzTargetDescribeEndpoints.AmazonDmSv20160101DescribeEndpoints,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1831,6 +2509,8 @@ catch (ApiException<DescribeEndpointsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeEndpointsError](src/AmazonDms/Errors/DescribeEndpointsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEndpointsError&gt;&gt; DescribeEndpointsAsResult(DescribeEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1878,6 +2558,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEventCategoriesAsResult(new DescribeEventCategoriesRequest
+{
+    XAmzTarget = XAmzTargetDescribeEventCategories.AmazonDmSv20160101DescribeEventCategories,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1896,6 +2596,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEventCategoriesAsResult(DescribeEventCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -1946,6 +2648,30 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEventSubscriptionsAsResult(
+    new DescribeEventSubscriptionsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeEventSubscriptions.AmazonDmSv20160101DescribeEventSubscriptions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -1964,6 +2690,8 @@ catch (ApiException<DescribeEventSubscriptionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeEventSubscriptionsError](src/AmazonDms/Errors/DescribeEventSubscriptionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEventSubscriptionsError&gt;&gt; DescribeEventSubscriptionsAsResult(DescribeEventSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2011,6 +2739,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeEventsAsResult(new DescribeEventsRequest
+{
+    XAmzTarget = XAmzTargetDescribeEvents.AmazonDmSv20160101DescribeEvents,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2029,6 +2777,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEventsAsResult(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2080,6 +2830,30 @@ catch (ApiException<DescribeFleetAdvisorCollectorsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeFleetAdvisorCollectorsAsResult(
+    new DescribeFleetAdvisorCollectorsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeFleetAdvisorCollectors.AmazonDmSv20160101DescribeFleetAdvisorCollectors,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2098,6 +2872,8 @@ catch (ApiException<DescribeFleetAdvisorCollectorsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeFleetAdvisorCollectorsError](src/AmazonDms/Errors/DescribeFleetAdvisorCollectorsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFleetAdvisorCollectorsError&gt;&gt; DescribeFleetAdvisorCollectorsAsResult(DescribeFleetAdvisorCollectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2149,6 +2925,30 @@ catch (ApiException<DescribeFleetAdvisorDatabasesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeFleetAdvisorDatabasesAsResult(
+    new DescribeFleetAdvisorDatabasesOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeFleetAdvisorDatabases.AmazonDmSv20160101DescribeFleetAdvisorDatabases,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2167,6 +2967,8 @@ catch (ApiException<DescribeFleetAdvisorDatabasesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeFleetAdvisorDatabasesError](src/AmazonDms/Errors/DescribeFleetAdvisorDatabasesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFleetAdvisorDatabasesError&gt;&gt; DescribeFleetAdvisorDatabasesAsResult(DescribeFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2218,6 +3020,30 @@ catch (ApiException<DescribeFleetAdvisorLsaAnalysisError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeFleetAdvisorLsaAnalysisAsResult(
+    new DescribeFleetAdvisorLsaAnalysisOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeFleetAdvisorLsaAnalysis.AmazonDmSv20160101DescribeFleetAdvisorLsaAnalysis,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2236,6 +3062,8 @@ catch (ApiException<DescribeFleetAdvisorLsaAnalysisError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeFleetAdvisorLsaAnalysisError](src/AmazonDms/Errors/DescribeFleetAdvisorLsaAnalysisError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFleetAdvisorLsaAnalysisError&gt;&gt; DescribeFleetAdvisorLsaAnalysisAsResult(DescribeFleetAdvisorLsaAnalysisOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2287,6 +3115,30 @@ catch (ApiException<DescribeFleetAdvisorSchemaObjectSummaryError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeFleetAdvisorSchemaObjectSummaryAsResult(
+    new DescribeFleetAdvisorSchemaObjectSummaryOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeFleetAdvisorSchemaObjectSummary.AmazonDmSv20160101DescribeFleetAdvisorSchemaObjectSummary,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2305,6 +3157,8 @@ catch (ApiException<DescribeFleetAdvisorSchemaObjectSummaryError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeFleetAdvisorSchemaObjectSummaryError](src/AmazonDms/Errors/DescribeFleetAdvisorSchemaObjectSummaryError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFleetAdvisorSchemaObjectSummaryError&gt;&gt; DescribeFleetAdvisorSchemaObjectSummaryAsResult(DescribeFleetAdvisorSchemaObjectSummaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2355,6 +3209,30 @@ catch (ApiException<DescribeFleetAdvisorSchemasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeFleetAdvisorSchemasAsResult(
+    new DescribeFleetAdvisorSchemasOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeFleetAdvisorSchemas.AmazonDmSv20160101DescribeFleetAdvisorSchemas,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2373,6 +3251,8 @@ catch (ApiException<DescribeFleetAdvisorSchemasError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeFleetAdvisorSchemasError](src/AmazonDms/Errors/DescribeFleetAdvisorSchemasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeFleetAdvisorSchemasError&gt;&gt; DescribeFleetAdvisorSchemasAsResult(DescribeFleetAdvisorSchemasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2421,6 +3301,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeOrderableReplicationInstancesAsResult(
+    new DescribeOrderableReplicationInstancesRequest
+    {
+        XAmzTarget = XAmzTargetDescribeOrderableReplicationInstances.AmazonDmSv20160101DescribeOrderableReplicationInstances,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2439,6 +3340,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeOrderableReplicationInstancesAsResult(DescribeOrderableReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2490,6 +3393,30 @@ catch (ApiException<DescribePendingMaintenanceActionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribePendingMaintenanceActionsAsResult(
+    new DescribePendingMaintenanceActionsRequest
+    {
+        XAmzTarget = XAmzTargetDescribePendingMaintenanceActions.AmazonDmSv20160101DescribePendingMaintenanceActions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2508,6 +3435,8 @@ catch (ApiException<DescribePendingMaintenanceActionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribePendingMaintenanceActionsError](src/AmazonDms/Errors/DescribePendingMaintenanceActionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribePendingMaintenanceActionsError&gt;&gt; DescribePendingMaintenanceActionsAsResult(DescribePendingMaintenanceActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2559,6 +3488,30 @@ catch (ApiException<DescribeRecommendationLimitationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeRecommendationLimitationsAsResult(
+    new DescribeRecommendationLimitationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeRecommendationLimitations.AmazonDmSv20160101DescribeRecommendationLimitations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2577,6 +3530,8 @@ catch (ApiException<DescribeRecommendationLimitationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeRecommendationLimitationsError](src/AmazonDms/Errors/DescribeRecommendationLimitationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeRecommendationLimitationsError&gt;&gt; DescribeRecommendationLimitationsAsResult(DescribeRecommendationLimitationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2627,6 +3582,30 @@ catch (ApiException<DescribeRecommendationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeRecommendationsAsResult(
+    new DescribeRecommendationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetDescribeRecommendations.AmazonDmSv20160101DescribeRecommendations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2645,6 +3624,8 @@ catch (ApiException<DescribeRecommendationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeRecommendationsError](src/AmazonDms/Errors/DescribeRecommendationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeRecommendationsError&gt;&gt; DescribeRecommendationsAsResult(DescribeRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2695,6 +3676,30 @@ catch (ApiException<DescribeRefreshSchemasStatusError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeRefreshSchemasStatusAsResult(
+    new DescribeRefreshSchemasStatusRequest
+    {
+        XAmzTarget = XAmzTargetDescribeRefreshSchemasStatus.AmazonDmSv20160101DescribeRefreshSchemasStatus,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2713,6 +3718,8 @@ catch (ApiException<DescribeRefreshSchemasStatusError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeRefreshSchemasStatusError](src/AmazonDms/Errors/DescribeRefreshSchemasStatusError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeRefreshSchemasStatusError&gt;&gt; DescribeRefreshSchemasStatusAsResult(DescribeRefreshSchemasStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2764,6 +3771,30 @@ catch (ApiException<DescribeReplicationInstanceTaskLogsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationInstanceTaskLogsAsResult(
+    new DescribeReplicationInstanceTaskLogsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationInstanceTaskLogs.AmazonDmSv20160101DescribeReplicationInstanceTaskLogs,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2782,6 +3813,8 @@ catch (ApiException<DescribeReplicationInstanceTaskLogsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationInstanceTaskLogsError](src/AmazonDms/Errors/DescribeReplicationInstanceTaskLogsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationInstanceTaskLogsError&gt;&gt; DescribeReplicationInstanceTaskLogsAsResult(DescribeReplicationInstanceTaskLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2832,6 +3865,30 @@ catch (ApiException<DescribeReplicationInstancesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationInstancesAsResult(
+    new DescribeReplicationInstancesRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationInstances.AmazonDmSv20160101DescribeReplicationInstances,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2850,6 +3907,8 @@ catch (ApiException<DescribeReplicationInstancesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationInstancesError](src/AmazonDms/Errors/DescribeReplicationInstancesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationInstancesError&gt;&gt; DescribeReplicationInstancesAsResult(DescribeReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2900,6 +3959,30 @@ catch (ApiException<DescribeReplicationSubnetGroupsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationSubnetGroupsAsResult(
+    new DescribeReplicationSubnetGroupsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationSubnetGroups.AmazonDmSv20160101DescribeReplicationSubnetGroups,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2918,6 +4001,8 @@ catch (ApiException<DescribeReplicationSubnetGroupsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationSubnetGroupsError](src/AmazonDms/Errors/DescribeReplicationSubnetGroupsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationSubnetGroupsError&gt;&gt; DescribeReplicationSubnetGroupsAsResult(DescribeReplicationSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -2969,6 +4054,30 @@ catch (ApiException<DescribeReplicationTaskAssessmentResultsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationTaskAssessmentResultsAsResult(
+    new DescribeReplicationTaskAssessmentResultsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationTaskAssessmentResults.AmazonDmSv20160101DescribeReplicationTaskAssessmentResults,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -2987,6 +4096,8 @@ catch (ApiException<DescribeReplicationTaskAssessmentResultsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTaskAssessmentResultsError](src/AmazonDms/Errors/DescribeReplicationTaskAssessmentResultsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTaskAssessmentResultsError&gt;&gt; DescribeReplicationTaskAssessmentResultsAsResult(DescribeReplicationTaskAssessmentResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3038,6 +4149,30 @@ catch (ApiException<DescribeReplicationTaskAssessmentRunsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationTaskAssessmentRunsAsResult(
+    new DescribeReplicationTaskAssessmentRunsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationTaskAssessmentRuns.AmazonDmSv20160101DescribeReplicationTaskAssessmentRuns,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3056,6 +4191,8 @@ catch (ApiException<DescribeReplicationTaskAssessmentRunsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTaskAssessmentRunsError](src/AmazonDms/Errors/DescribeReplicationTaskAssessmentRunsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTaskAssessmentRunsError&gt;&gt; DescribeReplicationTaskAssessmentRunsAsResult(DescribeReplicationTaskAssessmentRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3107,6 +4244,30 @@ catch (ApiException<DescribeReplicationTaskIndividualAssessmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationTaskIndividualAssessmentsAsResult(
+    new DescribeReplicationTaskIndividualAssessmentsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationTaskIndividualAssessments.AmazonDmSv20160101DescribeReplicationTaskIndividualAssessments,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3125,6 +4286,8 @@ catch (ApiException<DescribeReplicationTaskIndividualAssessmentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTaskIndividualAssessmentsError](src/AmazonDms/Errors/DescribeReplicationTaskIndividualAssessmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTaskIndividualAssessmentsError&gt;&gt; DescribeReplicationTaskIndividualAssessmentsAsResult(DescribeReplicationTaskIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3175,6 +4338,30 @@ catch (ApiException<DescribeReplicationTasksError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeReplicationTasksAsResult(
+    new DescribeReplicationTasksRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationTasks.AmazonDmSv20160101DescribeReplicationTasks,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3193,6 +4380,8 @@ catch (ApiException<DescribeReplicationTasksError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTasksError](src/AmazonDms/Errors/DescribeReplicationTasksError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTasksError&gt;&gt; DescribeReplicationTasksAsResult(DescribeReplicationTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3243,6 +4432,29 @@ catch (ApiException<DescribeSchemasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeSchemasAsResult(new DescribeSchemasRequest
+{
+    XAmzTarget = XAmzTargetDescribeSchemas.AmazonDmSv20160101DescribeSchemas,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3261,6 +4473,8 @@ catch (ApiException<DescribeSchemasError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeSchemasError](src/AmazonDms/Errors/DescribeSchemasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeSchemasError&gt;&gt; DescribeSchemasAsResult(DescribeSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3311,6 +4525,29 @@ catch (ApiException<DescribeTableStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.DescribeTableStatisticsAsResult(new DescribeTableStatisticsRequest
+{
+    XAmzTarget = XAmzTargetDescribeTableStatistics.AmazonDmSv20160101DescribeTableStatistics,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3329,6 +4566,8 @@ catch (ApiException<DescribeTableStatisticsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeTableStatisticsError](src/AmazonDms/Errors/DescribeTableStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeTableStatisticsError&gt;&gt; DescribeTableStatisticsAsResult(DescribeTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3379,6 +4618,29 @@ catch (ApiException<ImportCertificateError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ImportCertificateAsResult(new ImportCertificateRequest
+{
+    XAmzTarget = XAmzTargetImportCertificate.AmazonDmSv20160101ImportCertificate,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3397,6 +4659,8 @@ catch (ApiException<ImportCertificateError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ImportCertificateError](src/AmazonDms/Errors/ImportCertificateError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ImportCertificateError&gt;&gt; ImportCertificateAsResult(ImportCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3447,6 +4711,29 @@ catch (ApiException<ListTagsForResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ListTagsForResourceAsResult(new ListTagsForResourceRequest
+{
+    XAmzTarget = XAmzTargetListTagsForResource.AmazonDmSv20160101ListTagsForResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3465,6 +4752,8 @@ catch (ApiException<ListTagsForResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ListTagsForResourceError](src/AmazonDms/Errors/ListTagsForResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ListTagsForResourceError&gt;&gt; ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3515,6 +4804,29 @@ catch (ApiException<ModifyEndpointError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ModifyEndpointAsResult(new ModifyEndpointRequest
+{
+    XAmzTarget = XAmzTargetModifyEndpoint.AmazonDmSv20160101ModifyEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3533,6 +4845,8 @@ catch (ApiException<ModifyEndpointError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyEndpointError](src/AmazonDms/Errors/ModifyEndpointError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyEndpointError&gt;&gt; ModifyEndpointAsResult(ModifyEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3583,6 +4897,29 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ModifyEventSubscriptionAsResult(new ModifyEventSubscriptionRequest
+{
+    XAmzTarget = XAmzTargetModifyEventSubscription.AmazonDmSv20160101ModifyEventSubscription,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3601,6 +4938,8 @@ catch (ApiException<ModifyEventSubscriptionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyEventSubscriptionError](src/AmazonDms/Errors/ModifyEventSubscriptionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyEventSubscriptionError&gt;&gt; ModifyEventSubscriptionAsResult(ModifyEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3651,6 +4990,30 @@ catch (ApiException<ModifyReplicationInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ModifyReplicationInstanceAsResult(
+    new ModifyReplicationInstanceRequest
+    {
+        XAmzTarget = XAmzTargetModifyReplicationInstance.AmazonDmSv20160101ModifyReplicationInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3669,6 +5032,8 @@ catch (ApiException<ModifyReplicationInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationInstanceError](src/AmazonDms/Errors/ModifyReplicationInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationInstanceError&gt;&gt; ModifyReplicationInstanceAsResult(ModifyReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3719,6 +5084,30 @@ catch (ApiException<ModifyReplicationSubnetGroupError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ModifyReplicationSubnetGroupAsResult(
+    new ModifyReplicationSubnetGroupRequest
+    {
+        XAmzTarget = XAmzTargetModifyReplicationSubnetGroup.AmazonDmSv20160101ModifyReplicationSubnetGroup,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3737,6 +5126,8 @@ catch (ApiException<ModifyReplicationSubnetGroupError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationSubnetGroupError](src/AmazonDms/Errors/ModifyReplicationSubnetGroupError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationSubnetGroupError&gt;&gt; ModifyReplicationSubnetGroupAsResult(ModifyReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3787,6 +5178,29 @@ catch (ApiException<ModifyReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ModifyReplicationTaskAsResult(new ModifyReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetModifyReplicationTask.AmazonDmSv20160101ModifyReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3805,6 +5219,8 @@ catch (ApiException<ModifyReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationTaskError](src/AmazonDms/Errors/ModifyReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationTaskError&gt;&gt; ModifyReplicationTaskAsResult(ModifyReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3855,6 +5271,29 @@ catch (ApiException<MoveReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.MoveReplicationTaskAsResult(new MoveReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetMoveReplicationTask.AmazonDmSv20160101MoveReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3873,6 +5312,8 @@ catch (ApiException<MoveReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[MoveReplicationTaskError](src/AmazonDms/Errors/MoveReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MoveReplicationTaskError&gt;&gt; MoveReplicationTaskAsResult(MoveReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3923,6 +5364,30 @@ catch (ApiException<RebootReplicationInstanceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.RebootReplicationInstanceAsResult(
+    new RebootReplicationInstanceRequest
+    {
+        XAmzTarget = XAmzTargetRebootReplicationInstance.AmazonDmSv20160101RebootReplicationInstance,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -3941,6 +5406,8 @@ catch (ApiException<RebootReplicationInstanceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RebootReplicationInstanceError](src/AmazonDms/Errors/RebootReplicationInstanceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebootReplicationInstanceError&gt;&gt; RebootReplicationInstanceAsResult(RebootReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -3991,6 +5458,29 @@ catch (ApiException<RefreshSchemasError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.RefreshSchemasAsResult(new RefreshSchemasRequest
+{
+    XAmzTarget = XAmzTargetRefreshSchemas.AmazonDmSv20160101RefreshSchemas,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4009,6 +5499,8 @@ catch (ApiException<RefreshSchemasError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RefreshSchemasError](src/AmazonDms/Errors/RefreshSchemasError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RefreshSchemasError&gt;&gt; RefreshSchemasAsResult(RefreshSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4059,6 +5551,29 @@ catch (ApiException<ReloadTablesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.ReloadTablesAsResult(new ReloadTablesRequest
+{
+    XAmzTarget = XAmzTargetReloadTables.AmazonDmSv20160101ReloadTables,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4077,6 +5592,8 @@ catch (ApiException<ReloadTablesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ReloadTablesError](src/AmazonDms/Errors/ReloadTablesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ReloadTablesError&gt;&gt; ReloadTablesAsResult(ReloadTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4127,6 +5644,29 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.RemoveTagsFromResourceAsResult(new RemoveTagsFromResourceRequest
+{
+    XAmzTarget = XAmzTargetRemoveTagsFromResource.AmazonDmSv20160101RemoveTagsFromResource,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4145,6 +5685,8 @@ catch (ApiException<RemoveTagsFromResourceError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RemoveTagsFromResourceError](src/AmazonDms/Errors/RemoveTagsFromResourceError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RemoveTagsFromResourceError&gt;&gt; RemoveTagsFromResourceAsResult(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4195,6 +5737,30 @@ catch (ApiException<RunFleetAdvisorLsaAnalysisError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.RunFleetAdvisorLsaAnalysisAsResult(
+    new RunFleetAdvisorLsaAnalysisRequest
+    {
+        XAmzTarget = XAmzTargetRunFleetAdvisorLsaAnalysis.AmazonDmSv20160101RunFleetAdvisorLsaAnalysis,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4213,6 +5779,8 @@ catch (ApiException<RunFleetAdvisorLsaAnalysisError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RunFleetAdvisorLsaAnalysisError](src/AmazonDms/Errors/RunFleetAdvisorLsaAnalysisError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RunFleetAdvisorLsaAnalysisError&gt;&gt; RunFleetAdvisorLsaAnalysisAsResult(RunFleetAdvisorLsaAnalysisRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4263,6 +5831,30 @@ catch (ApiException<StartRecommendationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.StartRecommendationsAsResult(
+    new StartRecommendationsOperationRequest
+    {
+        XAmzTarget = XAmzTargetStartRecommendations.AmazonDmSv20160101StartRecommendations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4281,6 +5873,8 @@ catch (ApiException<StartRecommendationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartRecommendationsError](src/AmazonDms/Errors/StartRecommendationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartRecommendationsError&gt;&gt; StartRecommendationsAsResult(StartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4331,6 +5925,29 @@ catch (ApiException<StartReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.StartReplicationTaskAsResult(new StartReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetStartReplicationTask.AmazonDmSv20160101StartReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4349,6 +5966,8 @@ catch (ApiException<StartReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartReplicationTaskError](src/AmazonDms/Errors/StartReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartReplicationTaskError&gt;&gt; StartReplicationTaskAsResult(StartReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4399,6 +6018,30 @@ catch (ApiException<StartReplicationTaskAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.StartReplicationTaskAssessmentAsResult(
+    new StartReplicationTaskAssessmentRequest
+    {
+        XAmzTarget = XAmzTargetStartReplicationTaskAssessment.AmazonDmSv20160101StartReplicationTaskAssessment,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4417,6 +6060,8 @@ catch (ApiException<StartReplicationTaskAssessmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartReplicationTaskAssessmentError](src/AmazonDms/Errors/StartReplicationTaskAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartReplicationTaskAssessmentError&gt;&gt; StartReplicationTaskAssessmentAsResult(StartReplicationTaskAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4468,6 +6113,30 @@ catch (ApiException<StartReplicationTaskAssessmentRunError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.StartReplicationTaskAssessmentRunAsResult(
+    new StartReplicationTaskAssessmentRunRequest
+    {
+        XAmzTarget = XAmzTargetStartReplicationTaskAssessmentRun.AmazonDmSv20160101StartReplicationTaskAssessmentRun,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4486,6 +6155,8 @@ catch (ApiException<StartReplicationTaskAssessmentRunError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartReplicationTaskAssessmentRunError](src/AmazonDms/Errors/StartReplicationTaskAssessmentRunError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartReplicationTaskAssessmentRunError&gt;&gt; StartReplicationTaskAssessmentRunAsResult(StartReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4536,6 +6207,29 @@ catch (ApiException<StopReplicationTaskError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.StopReplicationTaskAsResult(new StopReplicationTaskRequest
+{
+    XAmzTarget = XAmzTargetStopReplicationTask.AmazonDmSv20160101StopReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4554,6 +6248,8 @@ catch (ApiException<StopReplicationTaskError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StopReplicationTaskError](src/AmazonDms/Errors/StopReplicationTaskError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopReplicationTaskError&gt;&gt; StopReplicationTaskAsResult(StopReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4604,6 +6300,29 @@ catch (ApiException<TestConnectionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.TestConnectionAsResult(new TestConnectionRequest
+{
+    XAmzTarget = XAmzTargetTestConnection.AmazonDmSv20160101TestConnection,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4622,6 +6341,8 @@ catch (ApiException<TestConnectionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[TestConnectionError](src/AmazonDms/Errors/TestConnectionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, TestConnectionError&gt;&gt; TestConnectionAsResult(TestConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4673,6 +6394,30 @@ catch (ApiException<UpdateSubscriptionsToEventBridgeError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.AwsDatabaseMigrationService.UpdateSubscriptionsToEventBridgeAsResult(
+    new UpdateSubscriptionsToEventBridgeRequest
+    {
+        XAmzTarget = XAmzTargetUpdateSubscriptionsToEventBridge.AmazonDmSv20160101UpdateSubscriptionsToEventBridge,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4691,6 +6436,8 @@ catch (ApiException<UpdateSubscriptionsToEventBridgeError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[UpdateSubscriptionsToEventBridgeError](src/AmazonDms/Errors/UpdateSubscriptionsToEventBridgeError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, UpdateSubscriptionsToEventBridgeError&gt;&gt; UpdateSubscriptionsToEventBridgeAsResult(UpdateSubscriptionsToEventBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4745,6 +6492,29 @@ catch (ApiException<CreateDataMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.CreateDataMigrationAsResult(new CreateDataMigrationRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceDataMigrationApi.AmazonDmSv20160101CreateDataMigration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4763,6 +6533,8 @@ catch (ApiException<CreateDataMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateDataMigrationError](src/AmazonDms/Errors/CreateDataMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDataMigrationError&gt;&gt; CreateDataMigrationAsResult(CreateDataMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4813,6 +6585,29 @@ catch (ApiException<DeleteDataMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.DeleteDataMigrationAsResult(new DeleteDataMigrationRequest
+{
+    XAmzTarget = XAmzTargetDeleteDataMigration.AmazonDmSv20160101DeleteDataMigration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4831,6 +6626,8 @@ catch (ApiException<DeleteDataMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteDataMigrationError](src/AmazonDms/Errors/DeleteDataMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDataMigrationError&gt;&gt; DeleteDataMigrationAsResult(DeleteDataMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4881,6 +6678,29 @@ catch (ApiException<DescribeDataMigrationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.DescribeDataMigrationsAsResult(new DescribeDataMigrationsRequest
+{
+    XAmzTarget = XAmzTargetDescribeDataMigrations.AmazonDmSv20160101DescribeDataMigrations,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4899,6 +6719,8 @@ catch (ApiException<DescribeDataMigrationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeDataMigrationsError](src/AmazonDms/Errors/DescribeDataMigrationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDataMigrationsError&gt;&gt; DescribeDataMigrationsAsResult(DescribeDataMigrationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -4949,6 +6771,29 @@ catch (ApiException<ModifyDataMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.ModifyDataMigrationAsResult(new ModifyDataMigrationRequest
+{
+    XAmzTarget = XAmzTargetModifyDataMigration.AmazonDmSv20160101ModifyDataMigration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -4967,6 +6812,8 @@ catch (ApiException<ModifyDataMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyDataMigrationError](src/AmazonDms/Errors/ModifyDataMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDataMigrationError&gt;&gt; ModifyDataMigrationAsResult(ModifyDataMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5017,6 +6864,29 @@ catch (ApiException<StartDataMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.StartDataMigrationAsResult(new StartDataMigrationRequest
+{
+    XAmzTarget = XAmzTargetStartDataMigration.AmazonDmSv20160101StartDataMigration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5035,6 +6905,8 @@ catch (ApiException<StartDataMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartDataMigrationError](src/AmazonDms/Errors/StartDataMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartDataMigrationError&gt;&gt; StartDataMigrationAsResult(StartDataMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5085,6 +6957,29 @@ catch (ApiException<StopDataMigrationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataMigrationApi.StopDataMigrationAsResult(new StopDataMigrationRequest
+{
+    XAmzTarget = XAmzTargetStopDataMigration.AmazonDmSv20160101StopDataMigration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5103,6 +6998,8 @@ catch (ApiException<StopDataMigrationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StopDataMigrationError](src/AmazonDms/Errors/StopDataMigrationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopDataMigrationError&gt;&gt; StopDataMigrationAsResult(StopDataMigrationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5157,6 +7054,29 @@ catch (ApiException<CreateDataProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProviderApi.CreateDataProviderAsResult(new CreateDataProviderRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceDataProviderApi.AmazonDmSv20160101CreateDataProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5175,6 +7095,8 @@ catch (ApiException<CreateDataProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateDataProviderError](src/AmazonDms/Errors/CreateDataProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateDataProviderError&gt;&gt; CreateDataProviderAsResult(CreateDataProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5225,6 +7147,29 @@ catch (ApiException<DeleteDataProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProviderApi.DeleteDataProviderAsResult(new DeleteDataProviderRequest
+{
+    XAmzTarget = XAmzTargetDeleteDataProvider.AmazonDmSv20160101DeleteDataProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5243,6 +7188,8 @@ catch (ApiException<DeleteDataProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteDataProviderError](src/AmazonDms/Errors/DeleteDataProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteDataProviderError&gt;&gt; DeleteDataProviderAsResult(DeleteDataProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5293,6 +7240,29 @@ catch (ApiException<DescribeDataProvidersError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProviderApi.DescribeDataProvidersAsResult(new DescribeDataProvidersRequest
+{
+    XAmzTarget = XAmzTargetDescribeDataProviders.AmazonDmSv20160101DescribeDataProviders,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5311,6 +7281,8 @@ catch (ApiException<DescribeDataProvidersError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeDataProvidersError](src/AmazonDms/Errors/DescribeDataProvidersError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeDataProvidersError&gt;&gt; DescribeDataProvidersAsResult(DescribeDataProvidersRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5361,6 +7333,29 @@ catch (ApiException<ModifyDataProviderError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.DataProviderApi.ModifyDataProviderAsResult(new ModifyDataProviderRequest
+{
+    XAmzTarget = XAmzTargetModifyDataProvider.AmazonDmSv20160101ModifyDataProvider,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5379,6 +7374,8 @@ catch (ApiException<ModifyDataProviderError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyDataProviderError](src/AmazonDms/Errors/ModifyDataProviderError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyDataProviderError&gt;&gt; ModifyDataProviderAsResult(ModifyDataProviderRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5433,6 +7430,29 @@ catch (ApiException<CreateEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.CreateEndpoint2AsResult(new CreateEndpoint2Request
+{
+    XAmzTarget = XAmzTargetCreateEndpoint.AmazonDmSv20160101CreateEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5451,6 +7471,8 @@ catch (ApiException<CreateEndpoint2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateEndpoint2Error](src/AmazonDms/Errors/CreateEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateEndpoint2Error&gt;&gt; CreateEndpoint2AsResult(CreateEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5501,6 +7523,29 @@ catch (ApiException<DeleteEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.DeleteEndpoint2AsResult(new DeleteEndpoint2Request
+{
+    XAmzTarget = XAmzTargetDeleteEndpoint.AmazonDmSv20160101DeleteEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5519,6 +7564,8 @@ catch (ApiException<DeleteEndpoint2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteEndpoint2Error](src/AmazonDms/Errors/DeleteEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteEndpoint2Error&gt;&gt; DeleteEndpoint2AsResult(DeleteEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5569,6 +7616,29 @@ catch (ApiException<DescribeEndpoints2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.DescribeEndpoints2AsResult(new DescribeEndpoints2Request
+{
+    XAmzTarget = XAmzTargetDescribeEndpoints.AmazonDmSv20160101DescribeEndpoints,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5587,6 +7657,8 @@ catch (ApiException<DescribeEndpoints2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeEndpoints2Error](src/AmazonDms/Errors/DescribeEndpoints2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeEndpoints2Error&gt;&gt; DescribeEndpoints2AsResult(DescribeEndpoints2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5637,6 +7709,29 @@ catch (ApiException<ModifyEndpoint2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Endpoints.ModifyEndpoint2AsResult(new ModifyEndpoint2Request
+{
+    XAmzTarget = XAmzTargetModifyEndpoint.AmazonDmSv20160101ModifyEndpoint,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5655,6 +7750,8 @@ catch (ApiException<ModifyEndpoint2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyEndpoint2Error](src/AmazonDms/Errors/ModifyEndpoint2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyEndpoint2Error&gt;&gt; ModifyEndpoint2AsResult(ModifyEndpoint2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5709,6 +7806,29 @@ catch (ApiException<CreateInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.CreateInstanceProfileAsResult(new CreateInstanceProfileRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceInstanceProfileApi.AmazonDmSv20160101CreateInstanceProfile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5727,6 +7847,8 @@ catch (ApiException<CreateInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateInstanceProfileError](src/AmazonDms/Errors/CreateInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateInstanceProfileError&gt;&gt; CreateInstanceProfileAsResult(CreateInstanceProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5777,6 +7899,29 @@ catch (ApiException<DeleteInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.DeleteInstanceProfileAsResult(new DeleteInstanceProfileRequest
+{
+    XAmzTarget = XAmzTargetDeleteInstanceProfile.AmazonDmSv20160101DeleteInstanceProfile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5795,6 +7940,8 @@ catch (ApiException<DeleteInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteInstanceProfileError](src/AmazonDms/Errors/DeleteInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteInstanceProfileError&gt;&gt; DeleteInstanceProfileAsResult(DeleteInstanceProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5845,6 +7992,29 @@ catch (ApiException<DescribeInstanceProfilesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.DescribeInstanceProfilesAsResult(new DescribeInstanceProfilesRequest
+{
+    XAmzTarget = XAmzTargetDescribeInstanceProfiles.AmazonDmSv20160101DescribeInstanceProfiles,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5863,6 +8033,8 @@ catch (ApiException<DescribeInstanceProfilesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeInstanceProfilesError](src/AmazonDms/Errors/DescribeInstanceProfilesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeInstanceProfilesError&gt;&gt; DescribeInstanceProfilesAsResult(DescribeInstanceProfilesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5913,6 +8085,29 @@ catch (ApiException<ModifyInstanceProfileError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.InstanceProfileApi.ModifyInstanceProfileAsResult(new ModifyInstanceProfileRequest
+{
+    XAmzTarget = XAmzTargetModifyInstanceProfile.AmazonDmSv20160101ModifyInstanceProfile,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -5931,6 +8126,8 @@ catch (ApiException<ModifyInstanceProfileError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyInstanceProfileError](src/AmazonDms/Errors/ModifyInstanceProfileError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyInstanceProfileError&gt;&gt; ModifyInstanceProfileAsResult(ModifyInstanceProfileRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -5985,6 +8182,30 @@ catch (ApiException<DescribeMetadataModelAssessmentsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelAssessment.DescribeMetadataModelAssessmentsAsResult(
+    new DescribeMetadataModelAssessmentsRequest
+    {
+        XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceMetadataModelAssessmentApi.AmazonDmSv20160101DescribeMetadataModelAssessments,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6003,6 +8224,8 @@ catch (ApiException<DescribeMetadataModelAssessmentsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelAssessmentsError](src/AmazonDms/Errors/DescribeMetadataModelAssessmentsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelAssessmentsError&gt;&gt; DescribeMetadataModelAssessmentsAsResult(DescribeMetadataModelAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6053,6 +8276,30 @@ catch (ApiException<ExportMetadataModelAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelAssessment.ExportMetadataModelAssessmentAsResult(
+    new ExportMetadataModelAssessmentRequest
+    {
+        XAmzTarget = XAmzTargetExportMetadataModelAssessment.AmazonDmSv20160101ExportMetadataModelAssessment,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6071,6 +8318,8 @@ catch (ApiException<ExportMetadataModelAssessmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ExportMetadataModelAssessmentError](src/AmazonDms/Errors/ExportMetadataModelAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ExportMetadataModelAssessmentError&gt;&gt; ExportMetadataModelAssessmentAsResult(ExportMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6121,6 +8370,30 @@ catch (ApiException<StartMetadataModelAssessmentError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelAssessment.StartMetadataModelAssessmentAsResult(
+    new StartMetadataModelAssessmentRequest
+    {
+        XAmzTarget = XAmzTargetStartMetadataModelAssessment.AmazonDmSv20160101StartMetadataModelAssessment,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6139,6 +8412,8 @@ catch (ApiException<StartMetadataModelAssessmentError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelAssessmentError](src/AmazonDms/Errors/StartMetadataModelAssessmentError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelAssessmentError&gt;&gt; StartMetadataModelAssessmentAsResult(StartMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6193,6 +8468,30 @@ catch (ApiException<CancelMetadataModelConversionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelConversion.CancelMetadataModelConversionAsResult(
+    new CancelMetadataModelConversionRequest
+    {
+        XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceMetadataModelConversionApi.AmazonDmSv20160101CancelMetadataModelConversion,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6211,6 +8510,8 @@ catch (ApiException<CancelMetadataModelConversionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CancelMetadataModelConversionError](src/AmazonDms/Errors/CancelMetadataModelConversionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelMetadataModelConversionError&gt;&gt; CancelMetadataModelConversionAsResult(CancelMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6261,6 +8562,30 @@ catch (ApiException<DescribeMetadataModelConversionsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelConversion.DescribeMetadataModelConversionsAsResult(
+    new DescribeMetadataModelConversionsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeMetadataModelConversions.AmazonDmSv20160101DescribeMetadataModelConversions,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6279,6 +8604,8 @@ catch (ApiException<DescribeMetadataModelConversionsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelConversionsError](src/AmazonDms/Errors/DescribeMetadataModelConversionsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelConversionsError&gt;&gt; DescribeMetadataModelConversionsAsResult(DescribeMetadataModelConversionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6329,6 +8656,30 @@ catch (ApiException<StartMetadataModelConversionError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelConversion.StartMetadataModelConversionAsResult(
+    new StartMetadataModelConversionRequest
+    {
+        XAmzTarget = XAmzTargetStartMetadataModelConversion.AmazonDmSv20160101StartMetadataModelConversion,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6347,6 +8698,8 @@ catch (ApiException<StartMetadataModelConversionError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelConversionError](src/AmazonDms/Errors/StartMetadataModelConversionError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelConversionError&gt;&gt; StartMetadataModelConversionAsResult(StartMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6401,6 +8754,30 @@ catch (ApiException<CancelMetadataModelCreationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelCreation.CancelMetadataModelCreationAsResult(
+    new CancelMetadataModelCreationRequest
+    {
+        XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceMetadataModelCreationApi.AmazonDmSv20160101CancelMetadataModelCreation,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6419,6 +8796,8 @@ catch (ApiException<CancelMetadataModelCreationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CancelMetadataModelCreationError](src/AmazonDms/Errors/CancelMetadataModelCreationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CancelMetadataModelCreationError&gt;&gt; CancelMetadataModelCreationAsResult(CancelMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6469,6 +8848,30 @@ catch (ApiException<DescribeMetadataModelCreationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelCreation.DescribeMetadataModelCreationsAsResult(
+    new DescribeMetadataModelCreationsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeMetadataModelCreations.AmazonDmSv20160101DescribeMetadataModelCreations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6487,6 +8890,8 @@ catch (ApiException<DescribeMetadataModelCreationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelCreationsError](src/AmazonDms/Errors/DescribeMetadataModelCreationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelCreationsError&gt;&gt; DescribeMetadataModelCreationsAsResult(DescribeMetadataModelCreationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6537,6 +8942,29 @@ catch (ApiException<StartMetadataModelCreationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MetadataModelCreation.StartMetadataModelCreationAsResult(new StartMetadataModelCreationRequest
+{
+    XAmzTarget = XAmzTargetStartMetadataModelCreation.AmazonDmSv20160101StartMetadataModelCreation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6555,6 +8983,8 @@ catch (ApiException<StartMetadataModelCreationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelCreationError](src/AmazonDms/Errors/StartMetadataModelCreationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelCreationError&gt;&gt; StartMetadataModelCreationAsResult(StartMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6609,6 +9039,29 @@ catch (ApiException<CreateMigrationProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MigrationProjectApi.CreateMigrationProjectAsResult(new CreateMigrationProjectRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceMigrationProjectApi.AmazonDmSv20160101CreateMigrationProject,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6627,6 +9080,8 @@ catch (ApiException<CreateMigrationProjectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateMigrationProjectError](src/AmazonDms/Errors/CreateMigrationProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateMigrationProjectError&gt;&gt; CreateMigrationProjectAsResult(CreateMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6677,6 +9132,29 @@ catch (ApiException<DeleteMigrationProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MigrationProjectApi.DeleteMigrationProjectAsResult(new DeleteMigrationProjectRequest
+{
+    XAmzTarget = XAmzTargetDeleteMigrationProject.AmazonDmSv20160101DeleteMigrationProject,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6695,6 +9173,8 @@ catch (ApiException<DeleteMigrationProjectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteMigrationProjectError](src/AmazonDms/Errors/DeleteMigrationProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteMigrationProjectError&gt;&gt; DeleteMigrationProjectAsResult(DeleteMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6745,6 +9225,29 @@ catch (ApiException<DescribeMigrationProjectsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MigrationProjectApi.DescribeMigrationProjectsAsResult(new DescribeMigrationProjectsRequest
+{
+    XAmzTarget = XAmzTargetDescribeMigrationProjects.AmazonDmSv20160101DescribeMigrationProjects,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6763,6 +9266,8 @@ catch (ApiException<DescribeMigrationProjectsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMigrationProjectsError](src/AmazonDms/Errors/DescribeMigrationProjectsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMigrationProjectsError&gt;&gt; DescribeMigrationProjectsAsResult(DescribeMigrationProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6813,6 +9318,29 @@ catch (ApiException<ModifyMigrationProjectError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.MigrationProjectApi.ModifyMigrationProjectAsResult(new ModifyMigrationProjectRequest
+{
+    XAmzTarget = XAmzTargetModifyMigrationProject.AmazonDmSv20160101ModifyMigrationProject,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6831,6 +9359,8 @@ catch (ApiException<ModifyMigrationProjectError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyMigrationProjectError](src/AmazonDms/Errors/ModifyMigrationProjectError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyMigrationProjectError&gt;&gt; ModifyMigrationProjectAsResult(ModifyMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6885,6 +9415,29 @@ catch (ApiException<DescribeConversionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeConversionConfigurationAsResult(new DescribeConversionConfigurationRequest
+{
+    XAmzTarget = XAmzTargetDescribeConversionConfiguration.AmazonDmSv20160101DescribeConversionConfiguration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6903,6 +9456,8 @@ catch (ApiException<DescribeConversionConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeConversionConfigurationError](src/AmazonDms/Errors/DescribeConversionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeConversionConfigurationError&gt;&gt; DescribeConversionConfigurationAsResult(DescribeConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -6950,6 +9505,26 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeEngineVersionsAsResult(new DescribeEngineVersionsRequest
+{
+    XAmzTarget = XAmzTargetDescribeEngineVersions.AmazonDmSv20160101DescribeEngineVersions,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -6968,6 +9543,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeEngineVersionsAsResult(DescribeEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7015,6 +9592,27 @@ catch (ApiException<RawError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeExtensionPackAssociationsAsResult(
+    new DescribeExtensionPackAssociationsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeExtensionPackAssociations.AmazonDmSv20160101DescribeExtensionPackAssociations,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    // TODO: Handle 'error' of type RawError
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7033,6 +9631,8 @@ catch (ApiException<RawError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RawError](src/AmazonDms/Core/ErrorResponse/RawError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RawError&gt;&gt; DescribeExtensionPackAssociationsAsResult(DescribeExtensionPackAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7083,6 +9683,29 @@ catch (ApiException<DescribeMetadataModelError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetadataModelAsResult(new DescribeMetadataModelRequest
+{
+    XAmzTarget = XAmzTargetDescribeMetadataModel.AmazonDmSv20160101DescribeMetadataModel,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7101,6 +9724,8 @@ catch (ApiException<DescribeMetadataModelError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelError](src/AmazonDms/Errors/DescribeMetadataModelError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelError&gt;&gt; DescribeMetadataModelAsResult(DescribeMetadataModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7151,6 +9776,29 @@ catch (ApiException<DescribeMetadataModelChildrenError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetadataModelChildrenAsResult(new DescribeMetadataModelChildrenRequest
+{
+    XAmzTarget = XAmzTargetDescribeMetadataModelChildren.AmazonDmSv20160101DescribeMetadataModelChildren,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7169,6 +9817,8 @@ catch (ApiException<DescribeMetadataModelChildrenError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelChildrenError](src/AmazonDms/Errors/DescribeMetadataModelChildrenError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelChildrenError&gt;&gt; DescribeMetadataModelChildrenAsResult(DescribeMetadataModelChildrenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7219,6 +9869,30 @@ catch (ApiException<DescribeMetadataModelExportsAsScriptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetadataModelExportsAsScriptAsResult(
+    new DescribeMetadataModelExportsAsScriptRequest
+    {
+        XAmzTarget = XAmzTargetDescribeMetadataModelExportsAsScript.AmazonDmSv20160101DescribeMetadataModelExportsAsScript,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7237,6 +9911,8 @@ catch (ApiException<DescribeMetadataModelExportsAsScriptError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelExportsAsScriptError](src/AmazonDms/Errors/DescribeMetadataModelExportsAsScriptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelExportsAsScriptError&gt;&gt; DescribeMetadataModelExportsAsScriptAsResult(DescribeMetadataModelExportsAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7287,6 +9963,30 @@ catch (ApiException<DescribeMetadataModelExportsToTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetadataModelExportsToTargetAsResult(
+    new DescribeMetadataModelExportsToTargetRequest
+    {
+        XAmzTarget = XAmzTargetDescribeMetadataModelExportsToTarget.AmazonDmSv20160101DescribeMetadataModelExportsToTarget,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7305,6 +10005,8 @@ catch (ApiException<DescribeMetadataModelExportsToTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelExportsToTargetError](src/AmazonDms/Errors/DescribeMetadataModelExportsToTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelExportsToTargetError&gt;&gt; DescribeMetadataModelExportsToTargetAsResult(DescribeMetadataModelExportsToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7355,6 +10057,29 @@ catch (ApiException<DescribeMetadataModelImportsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeMetadataModelImportsAsResult(new DescribeMetadataModelImportsRequest
+{
+    XAmzTarget = XAmzTargetDescribeMetadataModelImports.AmazonDmSv20160101DescribeMetadataModelImports,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7373,6 +10098,8 @@ catch (ApiException<DescribeMetadataModelImportsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeMetadataModelImportsError](src/AmazonDms/Errors/DescribeMetadataModelImportsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeMetadataModelImportsError&gt;&gt; DescribeMetadataModelImportsAsResult(DescribeMetadataModelImportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7423,6 +10150,30 @@ catch (ApiException<DescribeReplicationTableStatisticsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.DescribeReplicationTableStatisticsAsResult(
+    new DescribeReplicationTableStatisticsRequest
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationTableStatistics.AmazonDmSv20160101DescribeReplicationTableStatistics,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7441,6 +10192,8 @@ catch (ApiException<DescribeReplicationTableStatisticsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTableStatisticsError](src/AmazonDms/Errors/DescribeReplicationTableStatisticsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTableStatisticsError&gt;&gt; DescribeReplicationTableStatisticsAsResult(DescribeReplicationTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7491,6 +10244,29 @@ catch (ApiException<GetTargetSelectionRulesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.GetTargetSelectionRulesAsResult(new GetTargetSelectionRulesRequest
+{
+    XAmzTarget = XAmzTargetGetTargetSelectionRules.AmazonDmSv20160101GetTargetSelectionRules,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7509,6 +10285,8 @@ catch (ApiException<GetTargetSelectionRulesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[GetTargetSelectionRulesError](src/AmazonDms/Errors/GetTargetSelectionRulesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, GetTargetSelectionRulesError&gt;&gt; GetTargetSelectionRulesAsResult(GetTargetSelectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7559,6 +10337,29 @@ catch (ApiException<ModifyConversionConfigurationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ModifyConversionConfigurationAsResult(new ModifyConversionConfigurationRequest
+{
+    XAmzTarget = XAmzTargetModifyConversionConfiguration.AmazonDmSv20160101ModifyConversionConfiguration,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7577,6 +10378,8 @@ catch (ApiException<ModifyConversionConfigurationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyConversionConfigurationError](src/AmazonDms/Errors/ModifyConversionConfigurationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyConversionConfigurationError&gt;&gt; ModifyConversionConfigurationAsResult(ModifyConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7627,6 +10430,29 @@ catch (ApiException<MoveReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.MoveReplicationTask2AsResult(new MoveReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetMoveReplicationTask.AmazonDmSv20160101MoveReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7645,6 +10471,8 @@ catch (ApiException<MoveReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[MoveReplicationTask2Error](src/AmazonDms/Errors/MoveReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, MoveReplicationTask2Error&gt;&gt; MoveReplicationTask2AsResult(MoveReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7695,6 +10523,29 @@ catch (ApiException<RebootReplicationInstance2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RebootReplicationInstance2AsResult(new RebootReplicationInstance2Request
+{
+    XAmzTarget = XAmzTargetRebootReplicationInstance.AmazonDmSv20160101RebootReplicationInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7713,6 +10564,8 @@ catch (ApiException<RebootReplicationInstance2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RebootReplicationInstance2Error](src/AmazonDms/Errors/RebootReplicationInstance2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RebootReplicationInstance2Error&gt;&gt; RebootReplicationInstance2AsResult(RebootReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7763,6 +10616,29 @@ catch (ApiException<RefreshSchemas2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.RefreshSchemas2AsResult(new RefreshSchemas2Request
+{
+    XAmzTarget = XAmzTargetRefreshSchemas.AmazonDmSv20160101RefreshSchemas,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7781,6 +10657,8 @@ catch (ApiException<RefreshSchemas2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[RefreshSchemas2Error](src/AmazonDms/Errors/RefreshSchemas2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, RefreshSchemas2Error&gt;&gt; RefreshSchemas2AsResult(RefreshSchemas2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7831,6 +10709,29 @@ catch (ApiException<ReloadReplicationTablesError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReloadReplicationTablesAsResult(new ReloadReplicationTablesRequest
+{
+    XAmzTarget = XAmzTargetReloadReplicationTables.AmazonDmSv20160101ReloadReplicationTables,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7849,6 +10750,8 @@ catch (ApiException<ReloadReplicationTablesError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ReloadReplicationTablesError](src/AmazonDms/Errors/ReloadReplicationTablesError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ReloadReplicationTablesError&gt;&gt; ReloadReplicationTablesAsResult(ReloadReplicationTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7899,6 +10802,29 @@ catch (ApiException<ReloadTables2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.ReloadTables2AsResult(new ReloadTables2Request
+{
+    XAmzTarget = XAmzTargetReloadTables.AmazonDmSv20160101ReloadTables,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7917,6 +10843,8 @@ catch (ApiException<ReloadTables2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ReloadTables2Error](src/AmazonDms/Errors/ReloadTables2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ReloadTables2Error&gt;&gt; ReloadTables2AsResult(ReloadTables2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -7967,6 +10895,29 @@ catch (ApiException<StartExtensionPackAssociationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartExtensionPackAssociationAsResult(new StartExtensionPackAssociationRequest
+{
+    XAmzTarget = XAmzTargetStartExtensionPackAssociation.AmazonDmSv20160101StartExtensionPackAssociation,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -7985,6 +10936,8 @@ catch (ApiException<StartExtensionPackAssociationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartExtensionPackAssociationError](src/AmazonDms/Errors/StartExtensionPackAssociationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartExtensionPackAssociationError&gt;&gt; StartExtensionPackAssociationAsResult(StartExtensionPackAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8035,6 +10988,30 @@ catch (ApiException<StartMetadataModelExportAsScriptError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartMetadataModelExportAsScriptAsResult(
+    new StartMetadataModelExportAsScriptRequest
+    {
+        XAmzTarget = XAmzTargetStartMetadataModelExportAsScript.AmazonDmSv20160101StartMetadataModelExportAsScript,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8053,6 +11030,8 @@ catch (ApiException<StartMetadataModelExportAsScriptError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelExportAsScriptError](src/AmazonDms/Errors/StartMetadataModelExportAsScriptError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelExportAsScriptError&gt;&gt; StartMetadataModelExportAsScriptAsResult(StartMetadataModelExportAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8103,6 +11082,30 @@ catch (ApiException<StartMetadataModelExportToTargetError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartMetadataModelExportToTargetAsResult(
+    new StartMetadataModelExportToTargetRequest
+    {
+        XAmzTarget = XAmzTargetStartMetadataModelExportToTarget.AmazonDmSv20160101StartMetadataModelExportToTarget,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8121,6 +11124,8 @@ catch (ApiException<StartMetadataModelExportToTargetError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelExportToTargetError](src/AmazonDms/Errors/StartMetadataModelExportToTargetError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelExportToTargetError&gt;&gt; StartMetadataModelExportToTargetAsResult(StartMetadataModelExportToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8171,6 +11176,29 @@ catch (ApiException<StartMetadataModelImportError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.Operations.StartMetadataModelImportAsResult(new StartMetadataModelImportRequest
+{
+    XAmzTarget = XAmzTargetStartMetadataModelImport.AmazonDmSv20160101StartMetadataModelImport,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8189,6 +11217,8 @@ catch (ApiException<StartMetadataModelImportError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartMetadataModelImportError](src/AmazonDms/Errors/StartMetadataModelImportError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartMetadataModelImportError&gt;&gt; StartMetadataModelImportAsResult(StartMetadataModelImportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8243,6 +11273,29 @@ catch (ApiException<DescribeReplicationsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationApi.DescribeReplicationsAsResult(new DescribeReplicationsRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceReplicationApi.AmazonDmSv20160101DescribeReplications,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8261,6 +11314,8 @@ catch (ApiException<DescribeReplicationsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationsError](src/AmazonDms/Errors/DescribeReplicationsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationsError&gt;&gt; DescribeReplicationsAsResult(DescribeReplicationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8311,6 +11366,29 @@ catch (ApiException<StartReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationApi.StartReplicationAsResult(new StartReplicationRequest
+{
+    XAmzTarget = XAmzTargetStartReplication.AmazonDmSv20160101StartReplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8329,6 +11407,8 @@ catch (ApiException<StartReplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartReplicationError](src/AmazonDms/Errors/StartReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartReplicationError&gt;&gt; StartReplicationAsResult(StartReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8379,6 +11459,29 @@ catch (ApiException<StopReplicationError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationApi.StopReplicationAsResult(new StopReplicationRequest
+{
+    XAmzTarget = XAmzTargetStopReplication.AmazonDmSv20160101StopReplication,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8397,6 +11500,8 @@ catch (ApiException<StopReplicationError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StopReplicationError](src/AmazonDms/Errors/StopReplicationError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopReplicationError&gt;&gt; StopReplicationAsResult(StopReplicationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8451,6 +11556,29 @@ catch (ApiException<CreateReplicationConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationConfigApi.CreateReplicationConfigAsResult(new CreateReplicationConfigRequest
+{
+    XAmzTarget = XAmzTargetAwsDatabaseMigrationServiceReplicationConfigApi.AmazonDmSv20160101CreateReplicationConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8469,6 +11597,8 @@ catch (ApiException<CreateReplicationConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationConfigError](src/AmazonDms/Errors/CreateReplicationConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationConfigError&gt;&gt; CreateReplicationConfigAsResult(CreateReplicationConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8519,6 +11649,29 @@ catch (ApiException<DeleteReplicationConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationConfigApi.DeleteReplicationConfigAsResult(new DeleteReplicationConfigRequest
+{
+    XAmzTarget = XAmzTargetDeleteReplicationConfig.AmazonDmSv20160101DeleteReplicationConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8537,6 +11690,8 @@ catch (ApiException<DeleteReplicationConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationConfigError](src/AmazonDms/Errors/DeleteReplicationConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationConfigError&gt;&gt; DeleteReplicationConfigAsResult(DeleteReplicationConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8587,6 +11742,29 @@ catch (ApiException<DescribeReplicationConfigsError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationConfigApi.DescribeReplicationConfigsAsResult(new DescribeReplicationConfigsRequest
+{
+    XAmzTarget = XAmzTargetDescribeReplicationConfigs.AmazonDmSv20160101DescribeReplicationConfigs,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8605,6 +11783,8 @@ catch (ApiException<DescribeReplicationConfigsError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationConfigsError](src/AmazonDms/Errors/DescribeReplicationConfigsError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationConfigsError&gt;&gt; DescribeReplicationConfigsAsResult(DescribeReplicationConfigsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8655,6 +11835,29 @@ catch (ApiException<ModifyReplicationConfigError> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationConfigApi.ModifyReplicationConfigAsResult(new ModifyReplicationConfigRequest
+{
+    XAmzTarget = XAmzTargetModifyReplicationConfig.AmazonDmSv20160101ModifyReplicationConfig,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8673,6 +11876,8 @@ catch (ApiException<ModifyReplicationConfigError> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationConfigError](src/AmazonDms/Errors/ModifyReplicationConfigError.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationConfigError&gt;&gt; ModifyReplicationConfigAsResult(ModifyReplicationConfigRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8727,6 +11932,29 @@ catch (ApiException<CreateReplicationInstance2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationInstances.CreateReplicationInstance2AsResult(new CreateReplicationInstance2Request
+{
+    XAmzTarget = XAmzTargetCreateReplicationInstance.AmazonDmSv20160101CreateReplicationInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8745,6 +11973,8 @@ catch (ApiException<CreateReplicationInstance2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationInstance2Error](src/AmazonDms/Errors/CreateReplicationInstance2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationInstance2Error&gt;&gt; CreateReplicationInstance2AsResult(CreateReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8795,6 +12025,29 @@ catch (ApiException<DeleteReplicationInstance2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationInstances.DeleteReplicationInstance2AsResult(new DeleteReplicationInstance2Request
+{
+    XAmzTarget = XAmzTargetDeleteReplicationInstance.AmazonDmSv20160101DeleteReplicationInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8813,6 +12066,8 @@ catch (ApiException<DeleteReplicationInstance2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationInstance2Error](src/AmazonDms/Errors/DeleteReplicationInstance2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationInstance2Error&gt;&gt; DeleteReplicationInstance2AsResult(DeleteReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8863,6 +12118,30 @@ catch (ApiException<DescribeReplicationInstances2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationInstances.DescribeReplicationInstances2AsResult(
+    new DescribeReplicationInstances2Request
+    {
+        XAmzTarget = XAmzTargetDescribeReplicationInstances.AmazonDmSv20160101DescribeReplicationInstances,
+    });
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8881,6 +12160,8 @@ catch (ApiException<DescribeReplicationInstances2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationInstances2Error](src/AmazonDms/Errors/DescribeReplicationInstances2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationInstances2Error&gt;&gt; DescribeReplicationInstances2AsResult(DescribeReplicationInstances2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -8931,6 +12212,29 @@ catch (ApiException<ModifyReplicationInstance2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationInstances.ModifyReplicationInstance2AsResult(new ModifyReplicationInstance2Request
+{
+    XAmzTarget = XAmzTargetModifyReplicationInstance.AmazonDmSv20160101ModifyReplicationInstance,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -8949,6 +12253,8 @@ catch (ApiException<ModifyReplicationInstance2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationInstance2Error](src/AmazonDms/Errors/ModifyReplicationInstance2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationInstance2Error&gt;&gt; ModifyReplicationInstance2AsResult(ModifyReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9003,6 +12309,29 @@ catch (ApiException<CreateReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.CreateReplicationTask2AsResult(new CreateReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetCreateReplicationTask.AmazonDmSv20160101CreateReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9021,6 +12350,8 @@ catch (ApiException<CreateReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[CreateReplicationTask2Error](src/AmazonDms/Errors/CreateReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, CreateReplicationTask2Error&gt;&gt; CreateReplicationTask2AsResult(CreateReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9071,6 +12402,29 @@ catch (ApiException<DeleteReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.DeleteReplicationTask2AsResult(new DeleteReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetDeleteReplicationTask.AmazonDmSv20160101DeleteReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9089,6 +12443,8 @@ catch (ApiException<DeleteReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DeleteReplicationTask2Error](src/AmazonDms/Errors/DeleteReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DeleteReplicationTask2Error&gt;&gt; DeleteReplicationTask2AsResult(DeleteReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9139,6 +12495,29 @@ catch (ApiException<DescribeReplicationTasks2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.DescribeReplicationTasks2AsResult(new DescribeReplicationTasks2Request
+{
+    XAmzTarget = XAmzTargetDescribeReplicationTasks.AmazonDmSv20160101DescribeReplicationTasks,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9157,6 +12536,8 @@ catch (ApiException<DescribeReplicationTasks2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[DescribeReplicationTasks2Error](src/AmazonDms/Errors/DescribeReplicationTasks2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, DescribeReplicationTasks2Error&gt;&gt; DescribeReplicationTasks2AsResult(DescribeReplicationTasks2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9207,6 +12588,29 @@ catch (ApiException<ModifyReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.ModifyReplicationTask2AsResult(new ModifyReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetModifyReplicationTask.AmazonDmSv20160101ModifyReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9225,6 +12629,8 @@ catch (ApiException<ModifyReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[ModifyReplicationTask2Error](src/AmazonDms/Errors/ModifyReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, ModifyReplicationTask2Error&gt;&gt; ModifyReplicationTask2AsResult(ModifyReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9275,6 +12681,29 @@ catch (ApiException<StartReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.StartReplicationTask2AsResult(new StartReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetStartReplicationTask.AmazonDmSv20160101StartReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9293,6 +12722,8 @@ catch (ApiException<StartReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StartReplicationTask2Error](src/AmazonDms/Errors/StartReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StartReplicationTask2Error&gt;&gt; StartReplicationTask2AsResult(StartReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>
@@ -9343,6 +12774,29 @@ catch (ApiException<StopReplicationTask2Error> ex)
 </dd>
 </dl>
 
+### Usage as result
+
+<dl>
+<dd>
+
+```csharp
+var result = await client.ReplicationTasks.StopReplicationTask2AsResult(new StopReplicationTask2Request
+{
+    XAmzTarget = XAmzTargetStopReplicationTask.AmazonDmSv20160101StopReplicationTask,
+});
+// TODO: Use 'result.StatusCode' and 'result.Headers' to read the raw response status and headers
+if (result.TryGetError(out var error))
+{
+    if (error.TryGetNoContent(out var payload))
+    {
+        // TODO: Handle 'payload' of type RawError
+    }
+}
+```
+
+</dd>
+</dl>
+
 ### Request
 
 <dl>
@@ -9361,6 +12815,8 @@ catch (ApiException<StopReplicationTask2Error> ex)
 **OnSuccess**: No content
 
 **OnError**: <code>[ApiException](src/AmazonDms/Core/Exceptions/ApiException.cs)&lt;[StopReplicationTask2Error](src/AmazonDms/Errors/StopReplicationTask2Error.cs)&gt;</code>
+
+**AsResult**: <code>Task&lt;ApiResult&lt;VoidResponse, StopReplicationTask2Error&gt;&gt; StopReplicationTask2AsResult(StopReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default);</code>
 
 </dd>
 </dl>

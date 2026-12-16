@@ -12,6 +12,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `AddTagsToResource(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, AddTagsToResourceError>> AddTagsToResourceAsResult(AddTagsToResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<AddTagsToResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ApplyPendingMaintenanceAction(ApplyPendingMaintenanceActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ApplyPendingMaintenanceActionError>> ApplyPendingMaintenanceActionAsResult(ApplyPendingMaintenanceActionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ApplyPendingMaintenanceActionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `BatchStartRecommendations(BatchStartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, BatchStartRecommendationsError>> BatchStartRecommendationsAsResult(BatchStartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<BatchStartRecommendationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CancelReplicationTaskAssessmentRun(CancelReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelReplicationTaskAssessmentRunError>> CancelReplicationTaskAssessmentRunAsResult(CancelReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelReplicationTaskAssessmentRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -72,6 +76,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateEndpoint(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateEndpointError>> CreateEndpointAsResult(CreateEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -87,6 +92,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateEventSubscription(CreateEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateEventSubscriptionError>> CreateEventSubscriptionAsResult(CreateEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateEventSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -102,6 +108,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateFleetAdvisorCollector(CreateFleetAdvisorCollectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateFleetAdvisorCollectorError>> CreateFleetAdvisorCollectorAsResult(CreateFleetAdvisorCollectorOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateFleetAdvisorCollectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -117,6 +124,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateReplicationInstance(CreateReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateReplicationInstanceError>> CreateReplicationInstanceAsResult(CreateReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -132,6 +140,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateReplicationSubnetGroup(CreateReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateReplicationSubnetGroupError>> CreateReplicationSubnetGroupAsResult(CreateReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -147,6 +156,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `CreateReplicationTask(CreateReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateReplicationTaskError>> CreateReplicationTaskAsResult(CreateReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -162,6 +172,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteCertificate(DeleteCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteCertificateError>> DeleteCertificateAsResult(DeleteCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteCertificateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -177,6 +188,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteConnection(DeleteConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteConnectionError>> DeleteConnectionAsResult(DeleteConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -192,6 +204,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteEndpoint(DeleteEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteEndpointError>> DeleteEndpointAsResult(DeleteEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -207,6 +220,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteEventSubscription(DeleteEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteEventSubscriptionError>> DeleteEventSubscriptionAsResult(DeleteEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteEventSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -222,6 +236,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteFleetAdvisorCollector(DeleteFleetAdvisorCollectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteFleetAdvisorCollectorError>> DeleteFleetAdvisorCollectorAsResult(DeleteFleetAdvisorCollectorRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFleetAdvisorCollectorError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400, 404] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -237,6 +252,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteFleetAdvisorDatabases(DeleteFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteFleetAdvisorDatabasesError>> DeleteFleetAdvisorDatabasesAsResult(DeleteFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteFleetAdvisorDatabasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -252,6 +268,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteReplicationInstance(DeleteReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteReplicationInstanceError>> DeleteReplicationInstanceAsResult(DeleteReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -267,6 +284,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteReplicationSubnetGroup(DeleteReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteReplicationSubnetGroupError>> DeleteReplicationSubnetGroupAsResult(DeleteReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -282,6 +300,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteReplicationTask(DeleteReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteReplicationTaskError>> DeleteReplicationTaskAsResult(DeleteReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -297,6 +316,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DeleteReplicationTaskAssessmentRun(DeleteReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteReplicationTaskAssessmentRunError>> DeleteReplicationTaskAssessmentRunAsResult(DeleteReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteReplicationTaskAssessmentRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -312,6 +332,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeAccountAttributes(DescribeAccountAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeAccountAttributesAsResult(DescribeAccountAttributesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -325,6 +346,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeApplicableIndividualAssessments(DescribeApplicableIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeApplicableIndividualAssessmentsError>> DescribeApplicableIndividualAssessmentsAsResult(DescribeApplicableIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeApplicableIndividualAssessmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -340,6 +362,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeCertificates(DescribeCertificatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeCertificatesError>> DescribeCertificatesAsResult(DescribeCertificatesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeCertificatesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -355,6 +378,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeConnections(DescribeConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeConnectionsError>> DescribeConnectionsAsResult(DescribeConnectionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeConnectionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -370,6 +394,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEndpointSettings(DescribeEndpointSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEndpointSettingsAsResult(DescribeEndpointSettingsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -383,6 +408,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEndpointTypes(DescribeEndpointTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEndpointTypesAsResult(DescribeEndpointTypesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -396,6 +422,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEndpoints(DescribeEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEndpointsError>> DescribeEndpointsAsResult(DescribeEndpointsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEndpointsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -411,6 +438,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEventCategories(DescribeEventCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEventCategoriesAsResult(DescribeEventCategoriesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -424,6 +452,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEventSubscriptions(DescribeEventSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeEventSubscriptionsError>> DescribeEventSubscriptionsAsResult(DescribeEventSubscriptionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeEventSubscriptionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -439,6 +468,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeEvents(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEventsAsResult(DescribeEventsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -452,6 +482,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeFleetAdvisorCollectors(DescribeFleetAdvisorCollectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFleetAdvisorCollectorsError>> DescribeFleetAdvisorCollectorsAsResult(DescribeFleetAdvisorCollectorsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFleetAdvisorCollectorsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -467,6 +498,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeFleetAdvisorDatabases(DescribeFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFleetAdvisorDatabasesError>> DescribeFleetAdvisorDatabasesAsResult(DescribeFleetAdvisorDatabasesOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFleetAdvisorDatabasesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -482,6 +514,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeFleetAdvisorLsaAnalysis(DescribeFleetAdvisorLsaAnalysisOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFleetAdvisorLsaAnalysisError>> DescribeFleetAdvisorLsaAnalysisAsResult(DescribeFleetAdvisorLsaAnalysisOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFleetAdvisorLsaAnalysisError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -497,6 +530,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeFleetAdvisorSchemaObjectSummary(DescribeFleetAdvisorSchemaObjectSummaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFleetAdvisorSchemaObjectSummaryError>> DescribeFleetAdvisorSchemaObjectSummaryAsResult(DescribeFleetAdvisorSchemaObjectSummaryOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFleetAdvisorSchemaObjectSummaryError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -512,6 +546,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeFleetAdvisorSchemas(DescribeFleetAdvisorSchemasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeFleetAdvisorSchemasError>> DescribeFleetAdvisorSchemasAsResult(DescribeFleetAdvisorSchemasOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeFleetAdvisorSchemasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -527,6 +562,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeOrderableReplicationInstances(DescribeOrderableReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeOrderableReplicationInstancesAsResult(DescribeOrderableReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -540,6 +576,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribePendingMaintenanceActions(DescribePendingMaintenanceActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribePendingMaintenanceActionsError>> DescribePendingMaintenanceActionsAsResult(DescribePendingMaintenanceActionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribePendingMaintenanceActionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -555,6 +592,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeRecommendationLimitations(DescribeRecommendationLimitationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeRecommendationLimitationsError>> DescribeRecommendationLimitationsAsResult(DescribeRecommendationLimitationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRecommendationLimitationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -570,6 +608,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeRecommendations(DescribeRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeRecommendationsError>> DescribeRecommendationsAsResult(DescribeRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRecommendationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -585,6 +624,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeRefreshSchemasStatus(DescribeRefreshSchemasStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeRefreshSchemasStatusError>> DescribeRefreshSchemasStatusAsResult(DescribeRefreshSchemasStatusRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeRefreshSchemasStatusError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -600,6 +640,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationInstanceTaskLogs(DescribeReplicationInstanceTaskLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationInstanceTaskLogsError>> DescribeReplicationInstanceTaskLogsAsResult(DescribeReplicationInstanceTaskLogsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationInstanceTaskLogsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -615,6 +656,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationInstances(DescribeReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationInstancesError>> DescribeReplicationInstancesAsResult(DescribeReplicationInstancesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationInstancesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -630,6 +672,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationSubnetGroups(DescribeReplicationSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationSubnetGroupsError>> DescribeReplicationSubnetGroupsAsResult(DescribeReplicationSubnetGroupsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationSubnetGroupsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -645,6 +688,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationTaskAssessmentResults(DescribeReplicationTaskAssessmentResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationTaskAssessmentResultsError>> DescribeReplicationTaskAssessmentResultsAsResult(DescribeReplicationTaskAssessmentResultsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationTaskAssessmentResultsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -660,6 +704,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationTaskAssessmentRuns(DescribeReplicationTaskAssessmentRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationTaskAssessmentRunsError>> DescribeReplicationTaskAssessmentRunsAsResult(DescribeReplicationTaskAssessmentRunsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationTaskAssessmentRunsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -675,6 +720,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationTaskIndividualAssessments(DescribeReplicationTaskIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationTaskIndividualAssessmentsError>> DescribeReplicationTaskIndividualAssessmentsAsResult(DescribeReplicationTaskIndividualAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationTaskIndividualAssessmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -690,6 +736,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeReplicationTasks(DescribeReplicationTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationTasksError>> DescribeReplicationTasksAsResult(DescribeReplicationTasksRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationTasksError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -705,6 +752,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeSchemas(DescribeSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeSchemasError>> DescribeSchemasAsResult(DescribeSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeSchemasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -720,6 +768,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `DescribeTableStatistics(DescribeTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeTableStatisticsError>> DescribeTableStatisticsAsResult(DescribeTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeTableStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -735,6 +784,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ImportCertificate(ImportCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ImportCertificateError>> ImportCertificateAsResult(ImportCertificateRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ImportCertificateError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -750,6 +800,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ListTagsForResource(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ListTagsForResourceError>> ListTagsForResourceAsResult(ListTagsForResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ListTagsForResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -765,6 +816,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ModifyEndpoint(ModifyEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyEndpointError>> ModifyEndpointAsResult(ModifyEndpointRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyEndpointError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -780,6 +832,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ModifyEventSubscription(ModifyEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyEventSubscriptionError>> ModifyEventSubscriptionAsResult(ModifyEventSubscriptionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyEventSubscriptionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -795,6 +848,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ModifyReplicationInstance(ModifyReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyReplicationInstanceError>> ModifyReplicationInstanceAsResult(ModifyReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyReplicationInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -810,6 +864,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ModifyReplicationSubnetGroup(ModifyReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyReplicationSubnetGroupError>> ModifyReplicationSubnetGroupAsResult(ModifyReplicationSubnetGroupRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyReplicationSubnetGroupError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -825,6 +880,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ModifyReplicationTask(ModifyReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyReplicationTaskError>> ModifyReplicationTaskAsResult(ModifyReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -840,6 +896,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `MoveReplicationTask(MoveReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MoveReplicationTaskError>> MoveReplicationTaskAsResult(MoveReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MoveReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -855,6 +912,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `RebootReplicationInstance(RebootReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RebootReplicationInstanceError>> RebootReplicationInstanceAsResult(RebootReplicationInstanceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RebootReplicationInstanceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -870,6 +928,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `RefreshSchemas(RefreshSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RefreshSchemasError>> RefreshSchemasAsResult(RefreshSchemasRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefreshSchemasError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -885,6 +944,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `ReloadTables(ReloadTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ReloadTablesError>> ReloadTablesAsResult(ReloadTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReloadTablesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -900,6 +960,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `RemoveTagsFromResource(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RemoveTagsFromResourceError>> RemoveTagsFromResourceAsResult(RemoveTagsFromResourceRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RemoveTagsFromResourceError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -915,6 +976,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `RunFleetAdvisorLsaAnalysis(RunFleetAdvisorLsaAnalysisRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RunFleetAdvisorLsaAnalysisError>> RunFleetAdvisorLsaAnalysisAsResult(RunFleetAdvisorLsaAnalysisRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RunFleetAdvisorLsaAnalysisError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -930,6 +992,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `StartRecommendations(StartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartRecommendationsError>> StartRecommendationsAsResult(StartRecommendationsOperationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartRecommendationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -945,6 +1008,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `StartReplicationTask(StartReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartReplicationTaskError>> StartReplicationTaskAsResult(StartReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -960,6 +1024,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `StartReplicationTaskAssessment(StartReplicationTaskAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartReplicationTaskAssessmentError>> StartReplicationTaskAssessmentAsResult(StartReplicationTaskAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReplicationTaskAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -975,6 +1040,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `StartReplicationTaskAssessmentRun(StartReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartReplicationTaskAssessmentRunError>> StartReplicationTaskAssessmentRunAsResult(StartReplicationTaskAssessmentRunRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartReplicationTaskAssessmentRunError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -990,6 +1056,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `StopReplicationTask(StopReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StopReplicationTaskError>> StopReplicationTaskAsResult(StopReplicationTaskRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StopReplicationTaskError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1005,6 +1072,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `TestConnection(TestConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, TestConnectionError>> TestConnectionAsResult(TestConnectionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<TestConnectionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -1020,6 +1088,7 @@ Accessor: `client.AwsDatabaseMigrationService` · Source: `src/AmazonDms/Api/Aws
 - **Signature**: `UpdateSubscriptionsToEventBridge(UpdateSubscriptionsToEventBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, UpdateSubscriptionsToEventBridgeError>> UpdateSubscriptionsToEventBridgeAsResult(UpdateSubscriptionsToEventBridgeRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<UpdateSubscriptionsToEventBridgeError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

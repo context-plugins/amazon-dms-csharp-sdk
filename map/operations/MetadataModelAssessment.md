@@ -12,6 +12,7 @@ Accessor: `client.MetadataModelAssessment` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `DescribeMetadataModelAssessments(DescribeMetadataModelAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelAssessmentsError>> DescribeMetadataModelAssessmentsAsResult(DescribeMetadataModelAssessmentsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelAssessmentsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MetadataModelAssessment` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `ExportMetadataModelAssessment(ExportMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ExportMetadataModelAssessmentError>> ExportMetadataModelAssessmentAsResult(ExportMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ExportMetadataModelAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MetadataModelAssessment` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `StartMetadataModelAssessment(StartMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelAssessmentError>> StartMetadataModelAssessmentAsResult(StartMetadataModelAssessmentRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelAssessmentError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

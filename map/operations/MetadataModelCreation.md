@@ -12,6 +12,7 @@ Accessor: `client.MetadataModelCreation` · Source: `src/AmazonDms/Api/MetadataM
 - **Signature**: `CancelMetadataModelCreation(CancelMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelMetadataModelCreationError>> CancelMetadataModelCreationAsResult(CancelMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelMetadataModelCreationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MetadataModelCreation` · Source: `src/AmazonDms/Api/MetadataM
 - **Signature**: `DescribeMetadataModelCreations(DescribeMetadataModelCreationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelCreationsError>> DescribeMetadataModelCreationsAsResult(DescribeMetadataModelCreationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelCreationsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MetadataModelCreation` · Source: `src/AmazonDms/Api/MetadataM
 - **Signature**: `StartMetadataModelCreation(StartMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelCreationError>> StartMetadataModelCreationAsResult(StartMetadataModelCreationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelCreationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

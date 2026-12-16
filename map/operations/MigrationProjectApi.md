@@ -12,6 +12,7 @@ Accessor: `client.MigrationProjectApi` · Source: `src/AmazonDms/Api/MigrationPr
 - **Signature**: `CreateMigrationProject(CreateMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CreateMigrationProjectError>> CreateMigrationProjectAsResult(CreateMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CreateMigrationProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MigrationProjectApi` · Source: `src/AmazonDms/Api/MigrationPr
 - **Signature**: `DeleteMigrationProject(DeleteMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DeleteMigrationProjectError>> DeleteMigrationProjectAsResult(DeleteMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DeleteMigrationProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MigrationProjectApi` · Source: `src/AmazonDms/Api/MigrationPr
 - **Signature**: `DescribeMigrationProjects(DescribeMigrationProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMigrationProjectsError>> DescribeMigrationProjectsAsResult(DescribeMigrationProjectsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMigrationProjectsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -57,6 +60,7 @@ Accessor: `client.MigrationProjectApi` · Source: `src/AmazonDms/Api/MigrationPr
 - **Signature**: `ModifyMigrationProject(ModifyMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyMigrationProjectError>> ModifyMigrationProjectAsResult(ModifyMigrationProjectRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyMigrationProjectError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

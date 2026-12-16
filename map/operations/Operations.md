@@ -12,6 +12,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeConversionConfiguration(DescribeConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeConversionConfigurationError>> DescribeConversionConfigurationAsResult(DescribeConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeConversionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeEngineVersions(DescribeEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeEngineVersionsAsResult(DescribeEngineVersionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -40,6 +42,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeExtensionPackAssociations(DescribeExtensionPackAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RawError>> DescribeExtensionPackAssociationsAsResult(DescribeExtensionPackAssociationsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RawError>` — **Case B**
 
 | Type | Source |
@@ -53,6 +56,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeMetadataModel(DescribeMetadataModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelError>> DescribeMetadataModelAsResult(DescribeMetadataModelRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -68,6 +72,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeMetadataModelChildren(DescribeMetadataModelChildrenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelChildrenError>> DescribeMetadataModelChildrenAsResult(DescribeMetadataModelChildrenRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelChildrenError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -83,6 +88,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeMetadataModelExportsAsScript(DescribeMetadataModelExportsAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelExportsAsScriptError>> DescribeMetadataModelExportsAsScriptAsResult(DescribeMetadataModelExportsAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelExportsAsScriptError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -98,6 +104,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeMetadataModelExportsToTarget(DescribeMetadataModelExportsToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelExportsToTargetError>> DescribeMetadataModelExportsToTargetAsResult(DescribeMetadataModelExportsToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelExportsToTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -113,6 +120,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeMetadataModelImports(DescribeMetadataModelImportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelImportsError>> DescribeMetadataModelImportsAsResult(DescribeMetadataModelImportsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelImportsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -128,6 +136,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `DescribeReplicationTableStatistics(DescribeReplicationTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeReplicationTableStatisticsError>> DescribeReplicationTableStatisticsAsResult(DescribeReplicationTableStatisticsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeReplicationTableStatisticsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -143,6 +152,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `GetTargetSelectionRules(GetTargetSelectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, GetTargetSelectionRulesError>> GetTargetSelectionRulesAsResult(GetTargetSelectionRulesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<GetTargetSelectionRulesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -158,6 +168,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `ModifyConversionConfiguration(ModifyConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ModifyConversionConfigurationError>> ModifyConversionConfigurationAsResult(ModifyConversionConfigurationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ModifyConversionConfigurationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -173,6 +184,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `MoveReplicationTask2(MoveReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, MoveReplicationTask2Error>> MoveReplicationTask2AsResult(MoveReplicationTask2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<MoveReplicationTask2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -188,6 +200,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `RebootReplicationInstance2(RebootReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RebootReplicationInstance2Error>> RebootReplicationInstance2AsResult(RebootReplicationInstance2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RebootReplicationInstance2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -203,6 +216,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `RefreshSchemas2(RefreshSchemas2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, RefreshSchemas2Error>> RefreshSchemas2AsResult(RefreshSchemas2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<RefreshSchemas2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -218,6 +232,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `ReloadReplicationTables(ReloadReplicationTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ReloadReplicationTablesError>> ReloadReplicationTablesAsResult(ReloadReplicationTablesRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReloadReplicationTablesError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -233,6 +248,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `ReloadTables2(ReloadTables2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, ReloadTables2Error>> ReloadTables2AsResult(ReloadTables2Request request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<ReloadTables2Error>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -248,6 +264,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `StartExtensionPackAssociation(StartExtensionPackAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartExtensionPackAssociationError>> StartExtensionPackAssociationAsResult(StartExtensionPackAssociationRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartExtensionPackAssociationError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -263,6 +280,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `StartMetadataModelExportAsScript(StartMetadataModelExportAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelExportAsScriptError>> StartMetadataModelExportAsScriptAsResult(StartMetadataModelExportAsScriptRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelExportAsScriptError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -278,6 +296,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `StartMetadataModelExportToTarget(StartMetadataModelExportToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelExportToTargetError>> StartMetadataModelExportToTargetAsResult(StartMetadataModelExportToTargetRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelExportToTargetError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -293,6 +312,7 @@ Accessor: `client.Operations` · Source: `src/AmazonDms/Api/Operations.cs` · 20
 - **Signature**: `StartMetadataModelImport(StartMetadataModelImportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelImportError>> StartMetadataModelImportAsResult(StartMetadataModelImportRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelImportError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 

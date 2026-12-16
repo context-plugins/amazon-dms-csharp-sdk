@@ -12,6 +12,7 @@ Accessor: `client.MetadataModelConversion` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `CancelMetadataModelConversion(CancelMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, CancelMetadataModelConversionError>> CancelMetadataModelConversionAsResult(CancelMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<CancelMetadataModelConversionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -27,6 +28,7 @@ Accessor: `client.MetadataModelConversion` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `DescribeMetadataModelConversions(DescribeMetadataModelConversionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, DescribeMetadataModelConversionsError>> DescribeMetadataModelConversionsAsResult(DescribeMetadataModelConversionsRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<DescribeMetadataModelConversionsError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
@@ -42,6 +44,7 @@ Accessor: `client.MetadataModelConversion` · Source: `src/AmazonDms/Api/Metadat
 - **Signature**: `StartMetadataModelConversion(StartMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
   - required: `XAmzTarget`
 - **Returns**: `void` (Task)
+- **Result**: `Task<ApiResult<VoidResponse, StartMetadataModelConversionError>> StartMetadataModelConversionAsResult(StartMetadataModelConversionRequest request, RequestOptions? requestOptions = null, CancellationToken cancellationToken = default)`
 - **Error**: `ApiException<StartMetadataModelConversionError>` — **Case A (typed)**
 - **Error accessors**: `TryGetNoContent([NotNullWhen(true)] out RawError? value)` [400] · `TryGetRawError([NotNullWhen(true)] out RawError? error)` [fallback]
 
